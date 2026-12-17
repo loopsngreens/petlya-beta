@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf5f1">
+  <meta name="description" content="Создавайте схемы вязания спицами и вяжите по ним, отмечая ряды и петли.">
+  <meta name="robots" content="noindex">
+  <title>Петля Beta — схемы вязания</title>
+  <link rel="icon" href="/petlya-beta/assets/favicon-BsorWBtK.png" type="image/png" sizes="64x64">
+  <script type="module" crossorigin src="/petlya-beta/assets/index-vlovNFPe.js"></script>
+  <link rel="modulepreload" crossorigin href="/petlya-beta/assets/vendor-CPQZFqTP.js">
+  <link rel="stylesheet" crossorigin href="/petlya-beta/assets/index-B6eMIJnO.css">
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="velvet" x2=".24" y2="1"><stop stop-color="#b85994"/><stop offset=".52" stop-color="#892e6b"/><stop offset="1" stop-color="#50193b"/></linearGradient>
+      <linearGradient id="honey" x2=".24" y2="1"><stop stop-color="#fff1af"/><stop offset=".52" stop-color="#efaa48"/><stop offset="1" stop-color="#a5581a"/></linearGradient>
+      <linearGradient id="mauve" x2=".24" y2="1"><stop stop-color="#f6d8ed"/><stop offset=".52" stop-color="#cb83bd"/><stop offset="1" stop-color="#7e3375"/></linearGradient>
+      <linearGradient id="ink-wash" x2=".24" y2="1"><stop stop-color="#bf709a"/><stop offset=".52" stop-color="#8b376f"/><stop offset="1" stop-color="#511735"/></linearGradient>
+      <image id="wool-loop" width="1" height="1" href="/petlya-beta/assets/knit-stitch-DaCRr5ku.webp"/>
+      <g id="wide-knit">
+        <path d="M2.2 4.5C2.4 2 5.2 2.7 7.25 4.75C9.85 7.35 10.6 10.15 12 14.4C13.4 10.15 14.15 7.35 16.75 4.75C18.8 2.7 21.6 2 21.8 4.5C22 10.3 19.1 16.5 14.15 20Q12 21.5 9.85 20C4.9 16.5 2 10.3 2.2 4.5Z" fill="var(--loop-right)"/>
+        <path d="M2.2 4.5C2.4 2 5.2 2.7 7.25 4.75C9.85 7.35 10.6 10.15 12 14.4L12 20.7Q11 20.8 9.85 20C4.9 16.5 2 10.3 2.2 4.5Z" fill="var(--loop-left)"/>
+      </g>
+    </defs>
+  </svg>
+  <main class="home-page" id="home-page" aria-labelledby="home-title">
+  </main>
+
+  <main class="app" id="editor-page" aria-label="Редактор схем" tabindex="-1" hidden>
+    <div class="editor-workbench">
+      <section class="document-bar" aria-label="Текущая схема">
+      </section>
+
+      <aside class="panel library" id="library" aria-label="Палитра редактора">
+        <section class="panel-section symbol-section">
+          <div class="symbol-tabs" role="group" aria-label="Группа обозначений" id="symbol-tabs">
+            <button class="icon-button" type="button" data-category="basic" aria-pressed="true" aria-label="Основные" title="Основные"><span data-icon="knit-stitch"></span></button>
+            <button class="icon-button" type="button" data-category="cables" aria-pressed="false" aria-label="Косы" title="Косы"><span data-icon="knit-cable"></span></button>
+            <button class="icon-button" type="button" data-category="mine" aria-pressed="false" aria-label="Пользовательские" title="Пользовательские"><span data-icon="magic-wand"></span></button>
+          </div>
+          <div class="section-heading">
+            <h2>Обозначения</h2>
+            <div class="section-actions">
+              <button class="icon-button" id="edit-symbols" type="button" aria-pressed="false" title="Удалять обозначения" aria-label="Удалять обозначения"><span data-icon="trash"></span></button>
+              <button class="icon-button add-item" id="add-symbol" type="button" title="Добавить обозначение" aria-label="Добавить обозначение"><span data-icon="plus"></span></button>
+            </div>
+          </div>
+          <div id="symbol-palette" class="symbol-palette" aria-label="Символы и фрагменты"></div>
+          <div class="palette-footer">
+            <span class="symbol-caption" id="symbol-caption"></span>
+            <label class="switch-label"><span>Наносить символ</span><input id="apply-symbol" type="checkbox" checked><span class="switch" aria-hidden="true"></span></label>
+          </div>
+        </section>
+        <section class="panel-section color-section" id="color-panel">
+          <div class="section-heading">
+            <span class="section-icon" data-icon="palette"></span><h2>Цвет</h2>
+            <span class="color-value" id="color-value">Без заливки</span>
+            <div class="section-actions">
+              <button class="icon-button" id="toggle-colors" type="button" aria-pressed="true" title="Скрыть панель «Цвет»" aria-label="Скрыть панель «Цвет»" aria-controls="color-panel"><span data-icon="eye"></span></button>
+              <button class="icon-button" id="eyedropper" type="button" title="Добавить цвет клетки пипеткой (I)" aria-label="Пипетка" aria-pressed="false"><span data-icon="pipette"></span></button>
+              <button class="icon-button" id="edit-colors" type="button" aria-pressed="false" title="Удалять цвета" aria-label="Удалять цвета"><span data-icon="trash"></span></button>
+              <button class="icon-button add-item" id="add-color" type="button" title="Добавить цвет" aria-label="Добавить цвет"><span data-icon="plus"></span></button>
+            </div>
+          </div>
+          <div class="color-controls">
+            <div class="swatches" id="colors" aria-label="Цвета"></div>
+            <label class="switch-label"><span>Наносить цвет</span><input id="apply-color" type="checkbox"><span class="switch" aria-hidden="true"></span></label>
+          </div>
+        </section>
+        <section class="panel-section view-section">
+          <div class="section-heading"><h2>Вид схемы</h2></div>
+          <div class="view-tools"></div>
+        </section>
+      </aside>
+
+      <section class="panel workspace" aria-label="Рабочее поле">
+        <div class="board-scroll" id="board-scroll">
+          <div class="board-stage">
+            <div class="chart-paper">
+              <canvas id="chart" tabindex="0" aria-label="Схема вязания. Клик по номеру выделяет ряд или столбец. Перетаскивание по номерам или Shift и клик выделяют диапазон. Стрелки перемещают курсор. Пробел или Enter применяет выбранный инструмент."></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="workspace-footer">
+          <div class="editing-tools">
+            <div class="toolbar" role="group" aria-label="Инструменты"></div>
+            <div id="selection-tools" class="selection-tools">
+              <button class="icon-button selection-menu" id="selection-menu" type="button" aria-label="Действия выделения" title="Действия выделения" aria-controls="selection-actions" aria-expanded="false" disabled><span data-icon="more"></span></button>
+              <div class="selection-actions" id="selection-actions" role="group" aria-label="Действия выделения" hidden></div>
+            </div>
+          </div>
+          <div class="workspace-meta">
+            <span id="selection-count" class="selection-count" hidden></span>
+            <span id="stroke-count" class="stroke-count" hidden></span>
+            <span id="cell-address"></span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <aside class="panel inspector" aria-label="Параметры схемы">
+      <section class="panel-section" id="chart-settings"></section>
+      <section class="panel-section legend-section"></section>
+    </aside>
+    <footer class="editor-status"><span class="save-status" id="save-status" role="status"><span data-icon="check-circle"></span><span id="save-message">Сохранено на устройстве</span></span></footer>
+  </main>
+
+  <main id="knit-follow" aria-labelledby="follow-title" hidden></main>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
